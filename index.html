@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contador URE Guaratinguetá</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 240px;
+  font-family: Arial, sans-serif;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.card {
+  width: 290px;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid #C99A25;
+  border-radius: 15px;
+  background: #FFF9ED;
+  box-shadow: 0 4px 14px rgba(11,45,80,0.18);
+}
+
+.cabecalho {
+  background: #0B2D50;
+  padding: 13px 10px 11px;
+}
+
+.detalhe {
+  width: 48px;
+  height: 3px;
+  margin: 0 auto 9px;
+  border-radius: 5px;
+  background: #D8AD42;
+}
+
+.nome {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.subtitulo {
+  color: #E7C46D;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.conteudo {
+  padding: 13px 10px 10px;
+}
+
+.rotulo {
+  color: #16436B;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.numero {
+  color: #B18420;
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1.5;
+  min-height: 60px;
+}
+
+.mensagem {
+  color: #52677B;
+  font-size: 11px;
+}
+
+.atualizacao {
+  color: #82909B;
+  font-size: 9px;
+  margin-top: 7px;
+}
+
+.rodape {
+  height: 4px;
+  background: #D5A52C;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+  <div class="cabecalho">
+    <div class="detalhe"></div>
+    <div class="nome">URE GUARATINGUETÁ</div>
+    <div class="subtitulo">PORTAL INSTITUCIONAL</div>
+  </div>
+
+  <div class="conteudo">
+    <div class="rotulo">TOTAL DE VISITAS AO PORTAL</div>
+    <div class="numero" id="total">Carregando...</div>
+    <div class="mensagem">Obrigado por nos visitar!</div>
+    <div class="atualizacao" id="atualizacao">Consultando dados...</div>
+  </div>
+
+  <div class="rodape"></div>
+</div>
+
+<script>
+async function atualizarContador() {
+  const total = document.getElementById("total");
+  const atualizacao = document.getElementById("atualizacao");
+
+  try {
+    const resposta = await fetch(
+      "https://uregtg.goatcounter.com/counter/TOTAL.json",
+      { cache: "no-store" }
+    );
+
+    if (!resposta.ok) throw new Error("Falha na consulta");
+
+    const dados = await resposta.json();
+
+    total.textContent = Number(dados.count).toLocaleString("pt-BR");
+
+    atualizacao.textContent =
+      "Atualizado às " +
+      new Date().toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+  } catch (erro) {
+    total.textContent = "--";
+    atualizacao.textContent = "Não foi possível atualizar";
+  }
+}
+
+atualizarContador();
+setInterval(atualizarContador, 60000);
+</script>
+</body>
+</html>
