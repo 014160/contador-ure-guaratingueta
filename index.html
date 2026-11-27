@@ -125,10 +125,10 @@ async function atualizarContador() {
   const atualizacao = document.getElementById("atualizacao");
 
   try {
-    const resposta = await fetch(
-      "https://uregtg.goatcounter.com/counter/TOTAL.json",
-      { cache: "no-store" }
-    );
+  const resposta = await fetch(
+  "https://ure-gtg-contador.degtgnit.workers.dev/",
+  { cache: "no-store" }
+);
 
     if (!resposta.ok) throw new Error("Falha na consulta");
 
